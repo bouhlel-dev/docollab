@@ -1,0 +1,46 @@
+{
+  "name": "docollab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Real-time collaborative rich-text editor with Material Design 3",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "bootstrap": "npm run build -w @docollab/shared && npm run generate -w @docollab/ui-theme",
+    "predev": "npm run bootstrap",
+    "dev": "concurrently -k -n server,web -c blue,green \"npm run dev -w @docollab/server\" \"npm run dev -w @docollab/web\"",
+    "dev:server": "npm run dev -w @docollab/server",
+    "dev:web": "npm run dev -w @docollab/web",
+    "db:up": "docker compose up -d postgres redis",
+    "db:down": "docker compose down",
+    "obs:up": "docker compose up -d prometheus grafana",
+    "obs:down": "docker compose stop prometheus grafana",
+    "docker:prod": "docker compose -f docker-compose.prod.yml up -d --build",
+    "docker:prod:down": "docker compose -f docker-compose.prod.yml down",
+    "build": "npm run bootstrap && npm run build -w @docollab/crdt && npm run build -w @docollab/server && npm run build -w @docollab/web",
+    "start": "npm run start -w @docollab/server",
+    "generate:tokens": "npm run generate -w @docollab/ui-theme",
+    "pretypecheck": "npm run bootstrap",
+    "typecheck": "npm run typecheck -w @docollab/shared && npm run typecheck -w @docollab/ui-theme && npm run typecheck -w @docollab/crdt && npm run typecheck -w @docollab/server && npm run typecheck -w @docollab/web",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "bench": "npm run bench -w @docollab/crdt",
+    "load:http": "k6 run perf/http-load.js",
+    "clean": "node scripts/clean.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.10.0",
+    "concurrently": "^9.2.1",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}

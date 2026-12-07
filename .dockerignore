@@ -1,0 +1,14 @@
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.github
+.vscode
+.idea
+playwright-report
+test-results
+screenshots
+coverage
+*.log
